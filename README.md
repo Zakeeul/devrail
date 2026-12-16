@@ -38,7 +38,7 @@ Status: **v0.1, early**. The setup wizard, settings, branching rules, guard hook
 Requires Claude Code, Python 3.8 or newer and git. Tracker and host CLIs (`gh`, `glab`) or the Atlassian MCP only if you use them.
 
 ```
-/plugin marketplace add <owner>/<repo>
+/plugin marketplace add Zakeeul/devrail
 /plugin install devrail@devrail
 /devrail:setup
 ```
