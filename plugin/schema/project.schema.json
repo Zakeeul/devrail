@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "devrail project settings (.devrail/project.json)",
+  "type": "object",
+  "description": "Every key below is required once its condition holds. There are no defaults: an unset key is reported as PLEASE SET.",
+  "properties": {
+    "project": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "repos": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "path",
+          "role",
+          "pack"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "backend",
+              "frontend",
+              "schema",
+              "library",
+              "infra",
+              "other"
+            ]
+          },
+          "pack": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "tracker": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "jira",
+            "github",
+            "gitlab",
+            "manual"
+          ]
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
+    "vcs": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "github",
+            "gitlab",
+            "none"
+          ]
+        },
+        "handoff": {
+          "enum": [
+            "local",
+            "push",
+            "pr"
+          ]
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
+    "branching": {
+      "type": "object",
+      "properties": {
+        "strategy": {
+          "enum": [
+            "fixed",
+            "trunk",
+            "ticket-field",
+            "gitflow",
+            "release-branch",
+            "ask"
+          ]
+        },
+        "base": {
+          "type": "string"
+        },
+        "field": {
+          "type": "string"
+        },
+        "base_template": {
+          "type": "string"
+        },
+        "develop": {
+          "type": "string"
+        },
+        "main": {
+          "type": "string"
+        },
+        "release_pattern": {
+          "type": "string"
+        },
+        "feature_template": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "strategy",
+        "feature_template"
+      ]
+    },
+    "commit": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "enum": [
+            "conventional",
+            "template",
+            "free"
+          ]
+        },
+        "template": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "format"
+      ]
+    },
+    "kb": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "in-repo",
+            "separate-repo"
+          ]
+        },
+        "repo": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "remote": {
+          "type": "string"
+        },
+        "write_policy": {
+          "enum": [
+            "ticket-keyed",
+            "lead-curated",
+            "open"
+          ]
+        }
+      },
+      "required": [
+        "mode",
+        "path",
+        "write_policy"
+      ]
+    },
+    "index": {
+      "type": "object",
+      "properties": {
+        "provider": {
+          "enum": [
+            "regex",
+            "ctags",
+            "none"
+          ]
+        }
+      },
+      "required": [
+        "provider"
+      ]
+    },
+    "tests": {
+      "type": "object",
+      "properties": {
+        "e2e": {
+          "enum": [
+            "playwright",
+            "none"
+          ]
+        },
+        "dir": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "e2e"
+      ]
+    }
+  },
+  "required": [
+    "project",
+    "repos",
+    "tracker",
+    "vcs",
+    "branching",
+    "commit",
+    "kb",
+    "index",
+    "tests"
+  ]
+}

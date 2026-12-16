@@ -1,0 +1,6 @@
+# One case-insensitive regex per line. CI fails when a tracked file matches.
+# Review this list before the first public push: it names the private origin of the ideas.
+osos
+gears_ba
+pbsgears
+GCP-[0-9]

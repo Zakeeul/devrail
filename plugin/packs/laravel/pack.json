@@ -1,0 +1,14 @@
+{
+  "name": "laravel",
+  "language": "php",
+  "detect": [
+    "composer.json",
+    "artisan"
+  ],
+  "commands": {
+    "syntax": "php -l {file}",
+    "unit": "vendor/bin/pest {path}",
+    "format": "vendor/bin/pint --test {file}"
+  },
+  "notes": "Use `php artisan test` if the project uses PHPUnit. Run migrations only where the project's rules allow."
+}

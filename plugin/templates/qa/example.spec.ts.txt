@@ -1,0 +1,16 @@
+// Rename to <repo>/api/<module>.spec.ts. The test title carries the approved acceptance criterion ID.
+import { test, expect } from '@playwright/test';
+import { bearerHeaders } from '../shared/auth';
+import { timed, withinBudget, errorBodyIsClean } from '../shared/api';
+
+test('ORDERS-AC-01 list requires authentication', async ({ request }) => {
+  const res = await request.get('/orders');
+  expect([401, 403]).toContain(res.status());
+  expect(await errorBodyIsClean(res)).toBe(true);
+});
+
+test('ORDERS-AC-02 list answers within budget', async ({ request }) => {
+  const { res, ms } = await timed(async () => request.get('/orders', { headers: await bearerHeaders(request) }));
+  expect(res.ok()).toBe(true);
+  expect(withinBudget(ms)).toBe(true);
+});

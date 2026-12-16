@@ -1,0 +1,6 @@
+{
+  "name": "devrail",
+  "version": "0.1.0",
+  "description": "A common ticket-to-pull-request workflow for any project: setup wizard, knowledge base, language packs, code map, guard and Playwright testing. Works with Jira, GitHub, GitLab or manual tickets.",
+  "license": "MIT"
+}

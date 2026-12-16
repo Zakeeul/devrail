@@ -1,0 +1,14 @@
+{
+  "name": "dotnet",
+  "language": "csharp",
+  "detect": [
+    "*.sln",
+    "*.csproj"
+  ],
+  "commands": {
+    "syntax": "dotnet build {project} --no-restore -v q",
+    "unit": "dotnet test {project} --no-build --filter {filter}",
+    "format": "dotnet format {project} --verify-no-changes --include {file}"
+  },
+  "notes": "A project build is the smallest reliable syntax check for C#; build the touched project, not the whole solution, unless a change crosses projects."
+}

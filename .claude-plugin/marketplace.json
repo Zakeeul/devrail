@@ -1,0 +1,11 @@
+{
+  "name": "devrail",
+  "owner": { "name": "devrail contributors" },
+  "plugins": [
+    {
+      "name": "devrail",
+      "source": "./plugin",
+      "description": "Ticket-to-pull-request workflow for any stack, with setup wizard, knowledge base, code map, guard and Playwright testing."
+    }
+  ]
+}

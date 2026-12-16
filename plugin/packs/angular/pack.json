@@ -1,0 +1,14 @@
+{
+  "name": "angular",
+  "language": "typescript",
+  "detect": [
+    "angular.json",
+    "nx.json"
+  ],
+  "commands": {
+    "syntax": "npx tsc --noEmit -p tsconfig.app.json",
+    "unit": "npx ng test --watch=false --include {path}",
+    "format": "npx prettier --check {file}"
+  },
+  "notes": "In an Nx workspace use `npx nx test <project>` and `npx nx lint <project>`. Do not run a full production build as a routine check; run it only when asked or in CI."
+}
