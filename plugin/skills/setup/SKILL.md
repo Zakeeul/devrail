@@ -38,7 +38,7 @@ Goal: `.devrail/architecture.md` and optional rules, so every later ticket start
 6. Ask whether any branches besides main, master, develop and release/* must never be pushed to; add them to `protected_branches`.
 
 ## 5. Optional extras
-Offer, one at a time: `/devrail:kb-seed` (draft module cards from the code map), `/devrail:qa-init` (when `tests.e2e` is playwright).
+Offer, one at a time: `/devrail:kb-seed` (draft module cards from the code map), `/devrail:kb-add` (fill architecture, domain, data-model or onboarding cards by interview), `/devrail:qa-init` (when `tests.e2e` is playwright).
 
 ## 6. Wrap up
 Run `doctor.py`. Print the settings (`devrail.py status`). Tell the developer what to commit and where: `.devrail/project.json`, `architecture.md`, `rules/`, `guides/`, `guard.json` (never `local.json`), and for an in-repo knowledge base the knowledge folder. If the project root is not itself a git repository, say that these files will not be shared until they are committed in some repository. End with: "Start a ticket with /devrail:start <KEY>, or /devrail:task \"<what to do>\"."
