@@ -1,6 +1,7 @@
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -293,6 +294,32 @@ class KbInRepo(unittest.TestCase):
             self.assertEqual((kb / ".gitignore").read_text().strip(), "tickets/")
             self.assertIn("nothing to push", kb_sync.push(Path(d), cfg))
             self.assertIn("nothing to pull", kb_sync.pull(Path(d), cfg))
+            shipped = sorted(t.name for t in kb_sync.TEMPLATES.glob("*.md") if t.name != "KB-GUIDE.md")
+            self.assertEqual(sorted(t.name for t in (kb / "_templates").glob("*.md")), shipped)
+
+
+class KbTemplates(unittest.TestCase):
+    def templates(self):
+        return [t for t in sorted(kb_sync.TEMPLATES.glob("*.md")) if t.name != "KB-GUIDE.md"]
+
+    def test_every_template_has_front_matter_and_questions(self):
+        for t in self.templates():
+            text = t.read_text()
+            self.assertTrue(text.startswith("---\n"), t.name)
+            front = text.split("---\n")[1]
+            for key in ("status:", "verified_at:", "commit:"):
+                self.assertIn(key, front, "%s lacks %s" % (t.name, key))
+            self.assertIn("<!-- ask:", text, t.name)
+
+    def test_guide_names_a_template_for_every_folder_but_tickets(self):
+        guide = (kb_sync.TEMPLATES / "KB-GUIDE.md").read_text()
+        rows = {l.split("|")[1].strip().strip("`").split("/")[0]: l for l in guide.splitlines() if l.startswith("| `")}
+        for f in kb_sync.FOLDERS:
+            self.assertIn(f, rows, f)
+            if f != "tickets":
+                self.assertRegex(rows[f], r"`[a-z-]+\.md`", f)
+        named = {n for row in rows.values() for n in re.findall(r"`([a-z-]+\.md)`", row)}
+        self.assertEqual(named, {t.name for t in self.templates()})
 
 
 class KbSeparate(unittest.TestCase):

@@ -17,7 +17,7 @@ Read the project's rules once: `.devrail/rules/*.md`, `.devrail/architecture.md`
 - `--full` forces the strict verify tier. `--tests` adds generated tests before verify. `--input` is the developer's own instructions and outranks the ticket text.
 
 ## State
-`<kb.path>/tickets/<KEY>/state.json`: `{keys, stage, risk, size, base_branch, branch, base_sha, iteration, open_questions, started, updated}` plus the stage files. Update it after every stage; resume from `stage`.
+`<kb.path>/tickets/<KEY>/state.json`: `{keys, stage, risk, size, base_branch, branch, base_sha, verified_sha, iteration, open_questions, started, updated}` plus the stage files. Update it after every stage; resume from `stage`.
 Stages: intake, analyze, clarify, waiting-product, design, spec, awaiting-approval, implement, verify, review, handoff, learn, done.
 
 ## Stages
@@ -32,7 +32,7 @@ Stages: intake, analyze, clarify, waiting-product, design, spec, awaiting-approv
 8. **implement** (skill `implement`, agent `implementer`): branch from the base with `devrail.py branch-name --key KEY`, test first, one commit per touched repo, message checked with `devrail.py commit-check`.
 9. **tests** (only with `--tests`): skill `testgen`, ticket mode, agent `tester`.
 10. **verify** (skill `verify`, agent `verifier` in a fresh context given only spec, branch and contract). Loop with implement: strict tier at most 4 rounds, light tier at most 2; stop early when the same failure repeats twice.
-11. **review** (skill `review`): three `advisor` lenses in parallel; the developer decides per group: fix now, defer, accept.
+11. **review** (skill `review`): three `advisor` lenses in parallel; the developer decides per group: fix now, defer, accept. Fix now runs implement and verify again within the same round limit; a failure the developer will not take on is reverted to `verified_sha` (by the developer; the guard blocks the reset for agents) and deferred. Review is not repeated.
 12. **handoff** (skill `handoff`): behaviour comes from `vcs.handoff`.
 13. **learn** (skill `learn`), then `kb_sync.py push "chore(kb): <KEY> <stage> - <one line>"`. Run the same push at every point where the flow stops (waiting-product, awaiting-approval, failed verify, cancelled, error). Exit 10, 11 or 12: show the message and stop; never force-push.
 

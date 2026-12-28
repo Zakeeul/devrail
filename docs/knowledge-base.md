@@ -18,6 +18,7 @@ Choose with `/devrail:setup` (`kb.mode`). With `separate-repo`, give the remote 
 
 - `/devrail:kb-init`: create the folders, guide and templates; set up the git repository for `separate-repo`.
 - `/devrail:kb-sync pull|push|status`: normally run by the flow. Push scans changed files first and refuses real-looking email addresses and credentials.
+- `/devrail:kb-add [folder] [name]`: fill one card from its template by interview. Each section is drafted from the code first, then you confirm, edit or skip it, one at a time. Every folder except `tickets/` has a template (see `KB-GUIDE.md`); the `<!-- ask: ... | look: ... -->` comments in a template are the questions and where to look.
 - `/devrail:kb-seed`: draft module cards from the code map. Drafts are marked `status: draft`.
 - `/devrail:kb-check`: list cards whose code changed since they were verified.
 - `/devrail:guide-add`: turn an existing coding standard into a project guide.

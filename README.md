@@ -61,6 +61,7 @@ To try it from a clone: `claude --plugin-dir ./plugin`. The hooks call `python3`
 /devrail:status
 /devrail:doctor                     what is missing for this project
 /devrail:kb-sync pull|push         knowledge base repository (separate-repo mode)
+/devrail:kb-add modules orders     fill a knowledge base card by interview
 /devrail:kb-seed                   draft module cards from the code map
 /devrail:kb-check                  cards whose code changed since verified
 ```
